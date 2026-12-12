@@ -23,6 +23,7 @@ npm run dev
 - Если `node` или `npm` не находятся, проверить, что папка с Node.js добавлена в `PATH`.
 - Для встроенного браузера Claude есть конфигурация `matchalatte-dev` в `.claude/launch.json`.
 - Проверки перед сдачей работы: `npm test`, `npm run lint` и `npm run build`.
+- Smoke-тест опубликованного сайта: `npm run test:smoke` (Playwright, `e2e/`, адрес — переменная `BASE_URL`). В CI он идёт после деплоя.
 - Тесты лежат рядом с кодом (`src/*.test.js`, `src/*.test.jsx`), настройка — `src/test/setup.js` и блок `test` в `vite.config.js`.
 
 ## Ритуал после изменений

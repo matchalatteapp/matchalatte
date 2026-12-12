@@ -31,3 +31,9 @@ dist-ssr
 
 # Чужой скриншот-референс для DESIGN.md, не для публикации
 docs/reference.jpeg
+
+# Playwright: отчёты и результаты прогонов
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
