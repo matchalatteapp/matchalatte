@@ -4,6 +4,8 @@
 
 Бэкенда нет: все данные хранятся в браузере (localStorage). Вход и регистрация — демо-имитация без сервера, не используйте настоящие пароли.
 
+**Сайт:** https://matchalatteapp.github.io/matchalatte/ (появится после первого успешного деплоя)
+
 ## Требования
 
 Node.js LTS и npm.
@@ -33,6 +35,26 @@ npm run build
 ```bash
 npm run lint
 ```
+
+## Публикация на GitHub Pages
+
+Каждый push в ветку `main` запускает workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml): `npm ci` → `npm run lint` → `npm test` → `npm run build` → публикация папки `dist` на GitHub Pages. Если линтер, тесты или сборка падают, сайт не обновляется. Workflow можно запустить и вручную на вкладке Actions.
+
+Один раз нужно включить Pages в настройках репозитория: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Сборка использует префикс `base: '/matchalatte/'` (`vite.config.js`), потому что сайт открывается по адресу `/matchalatte/`. Dev-сервер и тесты работают без префикса, на http://localhost:5173/.
+
+Проверить собранный сайт локально:
+
+```bash
+npm run build
+```
+
+```bash
+npm run preview
+```
+
+Адрес: http://localhost:4173/matchalatte/
 
 ## Тесты
 
