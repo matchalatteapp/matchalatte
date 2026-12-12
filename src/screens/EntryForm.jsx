@@ -43,6 +43,10 @@ export default function EntryForm({ entry, initial, suggestions, onSave, onCance
     if (!cafe) nextErrors.cafe = 'Выберите кофейню'
     if (!drinkName.trim()) nextErrors.drinkName = 'Введите название напитка'
     if (!rating) nextErrors.rating = 'Поставьте оценку от 1 до 10'
+    // Цена необязательна: пусто → null. Иначе число от 0 и больше (noValidate отключает проверку min="0" браузера)
+    const priceValue = price === '' || price === null ? null : Number(price)
+    if (priceValue !== null && !Number.isFinite(priceValue)) nextErrors.price = 'Введите цену числом'
+    else if (priceValue !== null && priceValue < 0) nextErrors.price = 'Цена не может быть отрицательной'
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
@@ -52,7 +56,7 @@ export default function EntryForm({ entry, initial, suggestions, onSave, onCance
       temperature,
       milk,
       extras: extras.trim(),
-      price: price === '' ? null : Number(price),
+      price: priceValue,
       rating,
       note: note.trim(),
       date: date || todayISO(),
@@ -143,7 +147,9 @@ export default function EntryForm({ entry, initial, suggestions, onSave, onCance
             className={inputClass}
             value={price}
             onChange={(e) => setPrice(e.target.value)}
+            aria-invalid={errors.price ? true : undefined}
           />
+          {errors.price && <p className="text-sm text-destructive">{errors.price}</p>}
         </div>
 
         <div className={fieldClass} role="group" aria-labelledby="rating-label">

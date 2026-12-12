@@ -97,4 +97,29 @@ describe('Новая запись (PRD, проверка 1)', () => {
     expect(within(card).getByText('9/10')).toBeInTheDocument()
     expect(within(card).getByText('Surf Coffee · Холодный · 340 ₽')).toBeInTheDocument()
   })
+
+  it('не сохраняет отрицательную цену и показывает ошибку, а 0 принимает', async () => {
+    const user = renderDiary()
+
+    await user.click(screen.getByRole('button', { name: 'Добавить запись' }))
+    await user.selectOptions(screen.getByLabelText('Кофейня *'), 'Дринкит')
+    await user.type(screen.getByLabelText('Название напитка *'), 'Раф')
+    await user.click(screen.getByRole('radio', { name: '7' }))
+    await user.type(screen.getByLabelText('Цена, ₽'), '-50')
+    await user.click(screen.getByRole('button', { name: 'Сохранить' }))
+
+    // Ошибка под полем цены, запись не сохранена, форма открыта
+    expect(screen.getByText('Цена не может быть отрицательной')).toBeInTheDocument()
+    expect(screen.getByLabelText('Цена, ₽')).toHaveAttribute('aria-invalid', 'true')
+    expect(stored(KEYS.entries)).toEqual([])
+    expect(screen.getByRole('heading', { name: 'Новая запись' })).toBeInTheDocument()
+
+    // Цена 0 — допустима
+    await user.clear(screen.getByLabelText('Цена, ₽'))
+    await user.type(screen.getByLabelText('Цена, ₽'), '0')
+    await user.click(screen.getByRole('button', { name: 'Сохранить' }))
+
+    expect(screen.queryByText('Цена не может быть отрицательной')).not.toBeInTheDocument()
+    expect(stored(KEYS.entries)).toEqual([expect.objectContaining({ drinkName: 'Раф', price: 0, rating: 7 })])
+  })
 })
