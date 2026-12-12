@@ -22,7 +22,8 @@ npm run dev
 
 - Если `node` или `npm` не находятся, проверить, что папка с Node.js добавлена в `PATH`.
 - Для встроенного браузера Claude есть конфигурация `matchalatte-dev` в `.claude/launch.json`.
-- Проверки перед сдачей работы: `npm run lint` и `npm run build`.
+- Проверки перед сдачей работы: `npm test`, `npm run lint` и `npm run build`.
+- Тесты лежат рядом с кодом (`src/*.test.js`, `src/*.test.jsx`), настройка — `src/test/setup.js` и блок `test` в `vite.config.js`.
 
 ## Ритуал после изменений
 
