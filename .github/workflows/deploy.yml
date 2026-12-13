@@ -9,11 +9,9 @@ on:
   # Ручной запуск из вкладки Actions
   workflow_dispatch:
 
-# Минимальные права: читать код, публиковать Pages, получать OIDC-токен для деплоя
+# По умолчанию — только чтение кода. Права на публикацию Pages и OIDC-токен выдаются одной задаче deploy
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Одновременно идёт только один деплой; новый push не прерывает уже начатую публикацию
 concurrency:
@@ -27,6 +25,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Workflow ничего не отправляет в репозиторий: не оставляем GITHUB_TOKEN в .git/config
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -58,6 +59,10 @@ jobs:
     name: Deploy
     needs: build
     runs-on: ubuntu-latest
+    # Только этой задаче: публикация на Pages и OIDC-токен для deploy-pages
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -80,6 +85,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # Workflow ничего не отправляет в репозиторий: не оставляем GITHUB_TOKEN в .git/config
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
